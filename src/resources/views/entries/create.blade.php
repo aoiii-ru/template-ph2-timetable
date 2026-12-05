@@ -28,12 +28,18 @@
                                 <label for="day">曜日</label>
                             </td>
                             <td class="px-4 py-2">
-                                <select id="day" name="day" required class="border border-slate-300 rounded p-2 w-full">
-                                    <option value="">曜日を選択してください</option>
+                                <select name="day">
                                     @foreach (['月', '火', '水', '木', '金'] as $index => $day)
-                                        <option value="{{ $index + 1 }}" @selected(old('day') == $index + 1)>{{ $day }}曜日</option>
+                                        <option value="{{ $index + 1 }}"
+                                            @selected(old('day') == $index + 1)>
+                                            {{ $day }}曜日
+                                        </option>
                                     @endforeach
                                 </select>
+
+                                @error('day')
+                                    <p class="text-red-500">{{ $message }}</p>
+                                @enderror
                             </td>
                         </tr>
                         <tr>
