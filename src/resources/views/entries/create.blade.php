@@ -8,85 +8,33 @@
 </head>
 <body class="bg-white">
     <h1 class="text-4xl font-bold text-stone-900 font-serif my-10 text-center">POSSE大学時間割</h1>
-
-    <section class="flex justify-center items-stretch">
-        <div class="bg-white shadow rounded-lg p-6 flex-1">
-            <h3 class="text-lg font-bold text-center text-stone-900 pb-4">授業登録</h3>
-            <form method="POST" action="/entries">
-                @csrf
-
-                <table class="text-sm mx-auto w-full">
-                    <thead class="bg-slate-50 text-slate-700">
-                        <tr>
-                            <th class="px-4 py-2 font-semibold whitespace-nowrap text-left">項目</th>
-                            <th class="px-4 py-2 font-semibold text-left">入力内容</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-slate-600">
-                        <tr>
-                            <td class="px-4 py-2 font-medium whitespace-nowrap">
-                                <label for="day">曜日</label>
-                            </td>
-                            <td class="px-4 py-2">
-                                <select name="day">
-                                    @foreach (['月', '火', '水', '木', '金'] as $index => $day)
-                                        <option value="{{ $index + 1 }}"
-                                            @selected(old('day') == $index + 1)>
-                                            {{ $day }}曜日
-                                        </option>
-                                    @endforeach
-                                </select>
-
-                                @error('day')
-                                    <p class="text-red-500">{{ $message }}</p>
-                                @enderror
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="px-4 py-2 font-medium whitespace-nowrap">
-                                <label for="period">時限</label>
-                            </td>
-                            <td class="px-4 py-2">
-                                <input id="period" name="period" type="number" min="1" max="6" value="{{ old('period') }}" required class="border border-slate-300 rounded p-2 w-full">
-                                @error('period')
-                                    <p class="text-red-600">{{ $message }}</p>
-                                @enderror
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="px-4 py-2 font-medium whitespace-nowrap">
-                                <label for="title">授業名</label>
-                            </td>
-                            <td class="px-4 py-2">
-                                <input id="title" name="title" type="text" value="{{ old('title') }}" required class="border border-slate-300 rounded p-2 w-full">
-                                @error('title')
-                                    <p class="text-red-600">{{ $message }}</p>
-                                @enderror
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="px-4 py-2 font-medium whitespace-nowrap">
-                                <label for="room">教室</label>
-                            </td>
-                            <td class="px-4 py-2">
-                                <input id="room" name="room" type="text" value="{{ old('room') }}" class="border border-slate-300 rounded p-2 w-full">
-                                @error('room')
-                                    <p class="text-red-600">{{ $message }}</p>
-                                @enderror
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                @error('day')
-                    <p class="text-red-600 pt-2">{{ $message }}</p>
+    <section class="max-w-3xl mx-auto">
+        <div class="bg-white shadow rounded-lg p-6 flex-1">            
+            <div class="relative flex items-center justify-center pb-4">
+                <h3 class="text-lg font-bold text-center text-stone-900 pb-4">授業登録</h3>
+                <a href="/entries" class="absolute right-0 text-blue-700 underline">自分の時間割に戻る</a>
+            </div>
+            <div class="flex flex-col items-center gap-3">
+                <form method="POST" action="/entries" class="flex items-end gap-4">
+                    @csrf
+                    <div>
+                        <label for="course_id" class="block text-sm text-center font-semibold mb-2">登録する授業を選択</label>
+                        <select name="course_id" id="course_id" class="border rounded p-2">
+                            <option value="">授業を選択してください</option>
+                            @foreach ($courses as $course)
+                                <option value="{{ $course->id }}" @selected(old('course_id') == $course->id)>
+                                    {{ ['月', '火', '水', '木', '金'][$course->day - 1] }}
+                                    {{ $course->period }}限：{{ $course->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-blue-300 text-blue-800 hover:bg-blue-800 hover:text-white rounded px-4 py-2">登録</button>
+                </form>
+                @error('course_id')
+                    <p class="text-red-600 text-sm">{{ $message }}</p>
                 @enderror
-
-                <div class="flex justify-between pt-4">
-                    <a href="/entries" class="text-blue-700 underline">一覧に戻る</a>
-                    <button type="submit" class="bg-slate-700 text-white rounded px-4 py-2">登録</button>
-                </div>
-            </form>
+            </div>
         </div>
     </section>
 </body>

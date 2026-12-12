@@ -11,10 +11,13 @@
 
     <section class="flex justify-center items-stretch mx-40">
         <div class="bg-white shadow rounded-lg p-6 flex-1">
-            <h3 class="text-lg font-bold text-center text-stone-900 pb-4">時間割</h3>
-            <p class="text-right pb-4">
-                <a href="/entries/create" class="text-blue-700 underline">授業を新たに登録</a>
-            </p>
+            <div class="relative flex justify-center pb-4">
+                <h3 class="text-lg font-bold text-center text-stone-900 pb-4">時間割</h3>
+                <p class="absolute right-0 flex flex-col gap-2 justify-center items-center lg:flex-row">
+                    <a href="/entries/create" class="text-blue-700 underline">授業を選んで登録する</a>
+                    <a href="/courses" class="text-blue-700 underline">授業一覧から登録する</a>
+                </p>
+            </div>
             <table class="text-sm mx-auto w-full">
                 <thead class="bg-slate-50 text-slate-700">
                     <tr>
@@ -28,12 +31,11 @@
                 <tbody class="text-slate-600 text-center">
                     @forelse ($entries as $course)
                             <tr>
-                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ ['月', '火', '水', '木', '金'][$course->day - 1] }}曜日</td>
-                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->period }}</td>
-                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->title }}</td>
-                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->room }}</td>
-                            <td class="px-4 py-4 flex justify-center items-center gap-2">
-                                <button class="px-2 py-1 bg-blue-300 rounded-lg hover:bg-blue-600 hover:text-white"><a href="/entries/{{ $course->id }}/edit">編集</a></button>
+                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ ['月', '火', '水', '木', '金'][$course->course->day - 1] }}曜日</td>
+                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->course->period }}</td>
+                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->course->name }}</td>
+                            <td class="px-4 py-4 font-medium whitespace-nowrap">{{ $course->course->room }}</td>
+                            <td class="px-4 py-4">
                                 <form action="/entries/{{ $course->id }}" method="POST">
                                     @csrf
                                     @method('DELETE')
