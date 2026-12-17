@@ -9,7 +9,15 @@
 <body class="bg-white">
     <h1 class="text-4xl font-bold text-stone-900 font-serif my-10 text-center">POSSE大学時間割</h1>
 
-    <section class="flex justify-center items-stretch mx-40">
+    <div class="max-w-3xl mx-auto px-4 mb-6 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-stone-900">{{ auth()->user()->name }}さんの時間割</h2>
+        <form method="POST" action="/logout">
+            @csrf
+            <button type="submit" class="bg-slate-200 hover:bg-slate-300 rounded px-4 py-2">ログアウト</button>
+        </form>
+    </div>
+
+    <section class="flex justify-center items-stretch mx-20">
         <div class="bg-white shadow rounded-lg p-6 flex-1">
             <div class="relative flex justify-center pb-4">
                 <h3 class="text-lg font-bold text-center text-stone-900 pb-4">時間割</h3>

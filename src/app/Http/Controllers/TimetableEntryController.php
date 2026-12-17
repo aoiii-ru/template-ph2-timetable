@@ -8,9 +8,11 @@ use App\Models\Course;
 
 class TimetableEntryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $entries = TimetableEntry::with('course')->get()
+        $entries = TimetableEntry::where('user_id', $request->user()->id)
+            ->with('course')
+            ->get()
             ->sortBy(function ($entry) {
             
             return [
@@ -46,10 +48,11 @@ class TimetableEntryController extends Controller
 
         $course = Course::findOrFail($validated['course_id']);
 
-        $exists = TimetableEntry::whereHas('course', function ($query) use ($course) {
-            $query->where('day', $course->day)
-            ->where('period', $course->period);
-        })->exists();
+        $exists = TimetableEntry::where('user_id', $request->user()->id)
+            ->whereHas('course', function ($query) use ($course) {
+                $query->where('day', $course->day)
+                ->where('period', $course->period);
+            })->exists();
 
         if ($exists) {
             return back()->withErrors([
@@ -57,14 +60,18 @@ class TimetableEntryController extends Controller
             ])->withInput();
         }
 
-        TimetableEntry::create($validated);
+        TimetableEntry::create([
+            'course_id' => $validated['course_id'],
+            'user_id' => $request->user()->id,
+        ]);
 
         return back();
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $entry = TimetableEntry::findOrFail($id);
+        $entry = TimetableEntry::where('user_id', $request->user()->id)
+            ->findOrFail($id);
 
         $entry->delete();
 
